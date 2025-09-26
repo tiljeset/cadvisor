@@ -749,6 +749,54 @@ func NewPrometheusCollector(i infoProvider, f ContainerLabelsFunc, includedMetri
 						return float64(fs.WeightedIoTime) / float64(time.Second)
 					}, s.Timestamp)
 				},
+			}, {
+				name:        "container_fs_io_cost_usage_seconds_total",
+				help:        "Cumulative IOCost usage in seconds",
+				valueType:   prometheus.CounterValue,
+				extraLabels: []string{"device"},
+				getValues: func(s *info.ContainerStats) metricValues {
+					return ioValues(
+						s.DiskIo.IoCostUsage, "Count", asMicrosecondsToSeconds,
+						[]info.FsStats{}, nil, // N/A for filesystems
+						s.Timestamp,
+					)
+				},
+			}, {
+				name:        "container_fs_io_cost_wait_seconds_total",
+				help:        "Cumulative IOCost wait in seconds",
+				valueType:   prometheus.CounterValue,
+				extraLabels: []string{"device"},
+				getValues: func(s *info.ContainerStats) metricValues {
+					return ioValues(
+						s.DiskIo.IoCostWait, "Count", asMicrosecondsToSeconds,
+						[]info.FsStats{}, nil, // N/A for filesystems
+						s.Timestamp,
+					)
+				},
+			}, {
+				name:        "container_fs_io_cost_indelay_seconds_total",
+				help:        "Cumulative IOCost indelay in seconds",
+				valueType:   prometheus.CounterValue,
+				extraLabels: []string{"device"},
+				getValues: func(s *info.ContainerStats) metricValues {
+					return ioValues(
+						s.DiskIo.IoCostIndelay, "Count", asMicrosecondsToSeconds,
+						[]info.FsStats{}, nil, // N/A for filesystems
+						s.Timestamp,
+					)
+				},
+			}, {
+				name:        "container_fs_io_cost_indebt_seconds_total",
+				help:        "Cumulative IOCost indebt in seconds",
+				valueType:   prometheus.CounterValue,
+				extraLabels: []string{"device"},
+				getValues: func(s *info.ContainerStats) metricValues {
+					return ioValues(
+						s.DiskIo.IoCostIndebt, "Count", asMicrosecondsToSeconds,
+						[]info.FsStats{}, nil, // N/A for filesystems
+						s.Timestamp,
+					)
+				},
 			},
 			{
 				name:        "container_blkio_device_usage_total",

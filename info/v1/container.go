@@ -375,6 +375,10 @@ type DiskIoStats struct {
 	IoMerged       []PerDiskStats `json:"io_merged,omitempty"`
 	IoTime         []PerDiskStats `json:"io_time,omitempty"`
 	PSI            PSIStats       `json:"psi"`
+	IoCostUsage    []PerDiskStats `json:"io_cost_usage,omitempty"`
+	IoCostWait     []PerDiskStats `json:"io_cost_wait,omitempty"`
+	IoCostIndebt   []PerDiskStats `json:"io_cost_indebt,omitempty"`
+	IoCostIndelay  []PerDiskStats `json:"io_cost_indelay,omitempty"`
 }
 
 type HugetlbStats struct {
